@@ -1,0 +1,32 @@
+{
+  "phone_ip": "你的手机局域网 IP；本机端口转发场景可填 127.0.0.1",
+  "phone_ssh_port": 22,
+  "phone_ssh_user": "root",
+  "phone_ssh_key": "在这里填入 SSH 私钥文件的完整路径；留空则不使用密钥认证",
+
+  "pc_lan_ip": "你的电脑局域网 IP",
+
+  "antdigital_api_key": "在这里填入蚂蚁数科 AntDigital API 密钥；留空则禁用对应大模型与视觉接口",
+  "zhipu_api_key": "在这里填入智谱 Zhipu/BigModel API 密钥；留空则禁用",
+
+  "vox_dir": "本地 VoxCPM 模型目录路径；不使用本地音色克隆可留空",
+  "ref_wav": "参考音色样本 wav 文件路径；留空则不加载",
+  "ref_text": "参考音色样本对应的文本",
+  "modelscope_cache": "ModelScope 缓存目录路径；留空使用默认缓存",
+  "sensevoice_model": "iic/SenseVoiceSmall",
+
+  "downloads_dir": "下载目录体检功能要扫描的目录；留空禁用",
+  "dsh_credentials_file": "旧版 dsh credentials.yaml 的完整路径；留空则不读取该文件",
+  "node_exe": "node 可执行文件路径；不使用 DSH/CodeBuddy CLI 可留空",
+  "dsh_bin": "DSH CLI 入口脚本路径",
+  "dsh_patch_yml": "DSH 补丁 yml 路径；不需要可留空",
+  "codebuddy_bin": "CodeBuddy CLI 可执行文件路径",
+
+  "allowed_roots": ["后端读写工具允许访问的本机目录，例如 C:\\Tools"],
+
+  "python_exe": "调用 USB 截屏辅助脚本所用的 Python 解释器路径；留空禁用",
+  "phone_snap_script": "USB 截屏辅助脚本路径；留空禁用",
+
+  "doubao_bot_id": "豆包网页会话通道使用的 bot_id；不使用该通道可留空",
+  "doubao_model_key": "豆包网页会话通道使用的 model_item_key；不使用该通道可留空"
+}

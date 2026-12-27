@@ -1,0 +1,53 @@
+# ---- Python 缓存 / 编译产物 ----
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ---- 备份与日志 ----
+*.bak*
+*.log
+*.out
+
+# ---- 音频 / 音频缓存 ----
+*.wav
+*.mp3
+
+# ---- 本地密钥与配置（config.example.json 保留入库，请勿忽略） ----
+config.json
+backend/config.json
+
+# ---- 运行时账本 / 听歌记录 / 歌词缓存 / 登录态（具体文件名，不全局排除 json） ----
+listen_history.json
+legion_board.json
+morning_brief_cache.json
+lyric_offset.json
+lyric_pos_store.json
+voiceprint.json
+voiceprint.json.bak_before_disable_gate
+wake_trigger.json
+wake8_conf.json
+wake8_phone_conf_expected.json
+doubao_token.json
+notes.json
+voice_candidates.json
+wake8_wavs/
+cover_cache/
+cover_cache/index.json
+
+# ---- 封面 / 临时素材 ----
+demo_cover.jpg
+skydive_cloud.png
+
+# ---- iOS / 越狱编译产物与调试镜像（不入库） ----
+*.o
+*.dylib
+*.a
+*.ipa
+*.bin
+ddi/
+kws_model/
+*.tbd
+
+# ---- 系统杂项 ----
+.DS_Store
+Thumbs.db

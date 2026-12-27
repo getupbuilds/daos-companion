@@ -1,0 +1,22 @@
+# ===== 核心依赖（基础后端、媒体读取、统计与 TTS） =====
+psutil>=5.9
+Pillow>=9.0
+PyYAML>=6.0
+edge-tts>=6.1
+numpy>=1.23
+
+# ===== 可选依赖（对应功能未启用时可不安装；按实际使用环境按需取消注释） =====
+# Windows 媒体控制 / 屏幕 OCR / 屏幕截图相关
+# winsdk>=1.0
+# comtypes>=1.2
+# pycaw>=20230405
+
+# 手机 SSH 轮询（paramiko）与 USB 设备访问（pymobiledevice3）
+# paramiko>=3.0
+# pymobiledevice3>=3.0
+
+# 本地语音识别 / 音色克隆 / 音频读写（体积较大，按需安装）
+# soundfile>=0.12
+# torch>=2.0
+# funasr>=1.1
+# voxcpm   # 本地 VoxCPM 音色克隆，按官方说明安装
