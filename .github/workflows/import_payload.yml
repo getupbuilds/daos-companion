@@ -1,0 +1,77 @@
+name: import-verified-payload
+on:
+  push:
+    branches: [import-staging]
+    paths:
+      - 'payload/GO'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging payload
+        uses: actions/checkout@v4
+        with:
+          ref: import-staging
+          path: staging
+          fetch-depth: 1
+      - name: Checkout main target
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: repo
+          fetch-depth: 0
+      - name: Decode, verify and publish clean root commit
+        run: |
+          python3 - <<'PYEOF'
+          import base64, hashlib, io, json, pathlib, shutil, subprocess, tarfile
+          ws = pathlib.Path.cwd()
+          payload = ws / 'staging' / 'payload'
+          repo = ws / 'repo'
+          manifest = json.loads((payload / 'manifest.json').read_text(encoding='utf-8'))
+          b64 = ''.join(p.read_text(encoding='ascii') for p in sorted(payload.glob('part_*.b64')))
+          raw = base64.b64decode(b64)
+          digest = hashlib.sha256(raw).hexdigest()
+          assert digest == manifest['tar_sha256'], 'tar sha256 mismatch: ' + digest
+          expected = manifest['files']
+          files_data = {}
+          with tarfile.open(fileobj=io.BytesIO(raw), mode='r:gz') as tf:
+              for m in tf.getmembers():
+                  if not m.isfile():
+                      continue
+                  rel = m.name
+                  assert rel in expected and not rel.startswith('/') and '..' not in rel, 'bad member ' + rel
+                  files_data[rel] = tf.extractfile(m).read()
+          assert set(files_data.keys()) == set(expected.keys()), 'member set mismatch'
+          def run_git(args, check=True):
+              return subprocess.run(['git'] + args, cwd=str(repo), check=check, capture_output=True, text=True)
+          run_git(['checkout', '--orphan', 'clean-import'])
+          run_git(['read-tree', '--empty'])
+          for entry in list(repo.iterdir()):
+              if entry.name == '.git':
+                  continue
+              if entry.is_dir():
+                  shutil.rmtree(entry)
+              else:
+                  entry.unlink()
+          for rel, data in files_data.items():
+              out = repo / rel
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(data)
+          run_git(['config', 'core.autocrlf', 'false'])
+          for rel, sha in expected.items():
+              b = (repo / rel).read_bytes()
+              actual = hashlib.sha1(b'blob ' + str(len(b)).encode('ascii') + bytes([0]) + b).hexdigest()
+              assert actual == sha, 'blob mismatch for ' + rel + ': ' + actual
+          run_git(['config', 'user.name', 'daos-dev'])
+          run_git(['config', 'user.email', 'daos-dev@users.noreply.github.com'])
+          run_git(['add', '-A'])
+          run_git(['commit', '-m', 'Initial commit: daos-companion'])
+          res = run_git(['rev-parse', 'HEAD'])
+          print('NEW_MAIN_HEAD=' + res.stdout.strip())
+          run_git(['push', '--force', 'origin', 'HEAD:refs/heads/main'])
+          dele = run_git(['push', 'origin', '--delete', 'import-staging'], check=False)
+          print('DELETE_STAGING_RC=' + str(dele.returncode))
+          print('DELETE_STAGING_OUT=' + dele.stdout.strip() + dele.stderr.strip())
+          PYEOF
