@@ -30,7 +30,17 @@ jobs:
           payload = ws / 'staging' / 'payload'
           repo = ws / 'repo'
           manifest = json.loads((payload / 'manifest.json').read_text(encoding='utf-8'))
-          b64 = ''.join(p.read_text(encoding='ascii') for p in sorted(payload.glob('part_*.b64')))
+          part_files = sorted(payload.glob('part_*.b64'))
+          assert len(part_files) == manifest['chunks'], 'part count mismatch: ' + str(len(part_files))
+          stripped_parts = []
+          for p in part_files:
+              s = ''.join(p.read_text(encoding='ascii').split())
+              pn = p.name
+              assert pn in manifest['part_meta'], 'unexpected part ' + pn
+              psha = hashlib.sha256(s.encode('ascii')).hexdigest()
+              assert psha == manifest['part_meta'][pn]['b64_sha256'], 'part b64 sha mismatch: ' + pn + ' got_len=' + str(len(s))
+              stripped_parts.append(s)
+          b64 = ''.join(stripped_parts)
           raw = base64.b64decode(b64)
           digest = hashlib.sha256(raw).hexdigest()
           assert digest == manifest['tar_sha256'], 'tar sha256 mismatch: ' + digest
