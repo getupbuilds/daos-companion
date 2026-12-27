@@ -39,7 +39,7 @@ static unsigned char didFinish(ID self, SEL cmd, ID app, ID opts) {
 int main(int argc, char **argv) {
     void *pool = m0(m0(objc_getClass("NSAutoreleasePool"), "alloc"), "init");
     void *cls = objc_allocateClassPair(objc_getClass("UIResponder"), "DaosAppDelegate", 0);
-    class_addMethod(cls, S("application:didFinishLaunchingWith:"), (void*)didFinish, "c@:@@");
+    class_addMethod(cls, S("application:didFinishLaunchingWithOptions:"), (void*)didFinish, "c@:@@");
     objc_registerClassPair(cls);
     return UIApplicationMain(argc, argv, 0, NSSTR("DaosAppDelegate"));
 }
