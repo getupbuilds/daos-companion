@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
       - name: Decode, verify and publish clean root commit
         run: |
-          python3 - <<'PYEOF'
+          python3 - <<'PYEOF' 2>&1 | tee /tmp/import.log
           import base64, hashlib, io, json, pathlib, shutil, subprocess, tarfile
           ws = pathlib.Path.cwd()
           payload = ws / 'staging' / 'payload'
@@ -91,7 +91,7 @@ jobs:
         run: |
           git config user.name "daos-dev"
           git config user.email "daos-dev@users.noreply.github.com"
-          echo "Import workflow failed; main branch untouched" > payload/FAILED.txt
+          { echo "Import workflow failed; main branch untouched"; echo "--- LOG ---"; cat /tmp/import.log 2>/dev/null || echo "no log file"; } > payload/FAILED.txt
           git add payload/FAILED.txt
           git commit -m "Record import failure on staging"
           git push --force origin HEAD:refs/heads/import-staging
