@@ -1,5 +1,5 @@
 {
-  "tar_sha256": "daef5be158622aa7ccbad2997dffe33d1c2629a71ba7b9ab3717b008772d598e",
+  "tar_sha256": "ad85d15651389d3a93afb4cd361cf75e5e0bb577d5682fa9e2de27883f475f32",
   "files": {
     ".gitignore": "5dafbff6c920b758213f6dc9968e3d0091ee6180",
     "LICENSE": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
@@ -46,5 +46,95 @@
     "ios/wake_daemon/ent_wake.plist": 379,
     "ios/wake_daemon/wake_mic.c": 16542
   },
-  "chunks": 12
+  "chunks": 22,
+  "part_meta": {
+    "part_00.b64": {
+      "size": 12001,
+      "b64_sha256": "98d2354058b012007a92c4ef856ac874d8054a5211662faaa25d2fe7bae7ad26"
+    },
+    "part_01.b64": {
+      "size": 12001,
+      "b64_sha256": "b282a5ffdb58d2a0318aaceab91a7eec77b4167a53520412a26de04f5ab058c2"
+    },
+    "part_02.b64": {
+      "size": 12001,
+      "b64_sha256": "eb7e0e365abc676598396c95dcc8d9e437340c8a276e1af08ea1f08d4e191c9e"
+    },
+    "part_03.b64": {
+      "size": 12001,
+      "b64_sha256": "f747ed16d0b2406aa4eb04cb3517d8f685ef5e52592e17d7cafb6d65dd16b21c"
+    },
+    "part_04.b64": {
+      "size": 12001,
+      "b64_sha256": "5cb74674d698e2cfb77b3c5f2efc1092c6f1ea8fcf096129123fcd9f4feccb37"
+    },
+    "part_05.b64": {
+      "size": 12001,
+      "b64_sha256": "b7a4c7d45fee1c6d61fcd050e269dcd8437b0bd607cbaa7ab66dee6e3dbfc557"
+    },
+    "part_06.b64": {
+      "size": 12001,
+      "b64_sha256": "a58edcbb9c424be8e2d69aa2ab0dacacf3f0474dca8ecdfd9d575637e90fe2df"
+    },
+    "part_07.b64": {
+      "size": 12001,
+      "b64_sha256": "088559dc0993ebf78e4d7793e857ac68a561857d58219f5e6c7cea22b1aab31b"
+    },
+    "part_08.b64": {
+      "size": 12001,
+      "b64_sha256": "10c707e98bcb7fa4319bb722af1fd33a7b529145b5210d4137e870b9c78d776a"
+    },
+    "part_09.b64": {
+      "size": 12001,
+      "b64_sha256": "713fccbb3c5a8a32b9bd0c622f8b4a4c5a265b9413c629a97c5fd3ed7103a49b"
+    },
+    "part_10.b64": {
+      "size": 12001,
+      "b64_sha256": "baa1d9bd4c5a64170bcf31525110f45e1ab66be74197b5f9573a20b674207dc7"
+    },
+    "part_11.b64": {
+      "size": 12001,
+      "b64_sha256": "9d1867b470196aab5fecdbe7d230e4521ac63c85b84c8ae41d36d923846bbeb2"
+    },
+    "part_12.b64": {
+      "size": 12001,
+      "b64_sha256": "4856ce5d88cea52486e2335b9c3a0563976b3536383bcda9d3881cf552d5f847"
+    },
+    "part_13.b64": {
+      "size": 12001,
+      "b64_sha256": "0f23088aff0213f869d7d701bef9d9fdb4e2f7084fe2a2aa8850747201864400"
+    },
+    "part_14.b64": {
+      "size": 12001,
+      "b64_sha256": "dfc24f2b0e2152bb57f3917095014f31d264f309f5fbb8b534e07816b505031e"
+    },
+    "part_15.b64": {
+      "size": 12001,
+      "b64_sha256": "2f0b9b844fdca4305df623cf098ab17ea7baecf16e716ad92995c9f6a4965bac"
+    },
+    "part_16.b64": {
+      "size": 12001,
+      "b64_sha256": "29bfbcab1e80eaf9b635dcd71244d6756a523db797fc27d40124c58961261e24"
+    },
+    "part_17.b64": {
+      "size": 12001,
+      "b64_sha256": "ad58cc6b882b6cec35da2e868a8f0f939aa80ee593cf1b9fd92cc8b90725dc5c"
+    },
+    "part_18.b64": {
+      "size": 12001,
+      "b64_sha256": "2108204d4ee22c3acde17373238d7af126922c7a09af480af7a028f639f3598f"
+    },
+    "part_19.b64": {
+      "size": 12001,
+      "b64_sha256": "7cbe235410bb53b3fc85a49aabc9e505dc410f4e929589b760677310024c1c88"
+    },
+    "part_20.b64": {
+      "size": 12001,
+      "b64_sha256": "6fe3e90fe4609c99a917d287fe87765d14904a69d9630963f9abc590dc79554d"
+    },
+    "part_21.b64": {
+      "size": 2657,
+      "b64_sha256": "be5a100fff0df0fd22e9659819229b572337961fa6322fdfff022a5d581e22fd"
+    }
+  }
 }
