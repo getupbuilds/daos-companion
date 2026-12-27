@@ -85,3 +85,13 @@ jobs:
           print('DELETE_STAGING_RC=' + str(dele.returncode))
           print('DELETE_STAGING_OUT=' + dele.stdout.strip() + dele.stderr.strip())
           PYEOF
+      - name: Mark failure on staging branch
+        if: failure()
+        working-directory: staging
+        run: |
+          git config user.name "daos-dev"
+          git config user.email "daos-dev@users.noreply.github.com"
+          echo "Import workflow failed; main branch untouched" > payload/FAILED.txt
+          git add payload/FAILED.txt
+          git commit -m "Record import failure on staging"
+          git push --force origin HEAD:refs/heads/import-staging
